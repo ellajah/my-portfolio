@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<div>
+    <h2>
+        <a href="#home">Home</a> |
+        <a href="#about">About Me</a>
+    </h2>
+</div>
+
+<!-- A. Change Theme Button -->
+<button id="themeBtn">Toggle Dark Mode</button>
+
+<hr>
+
+<!-- 2-Column Layout -->
+<table>
+    <tr>
+
+        <!-- LEFT COLUMN -->
+        <td>
+            <div id="home">
+                <img id="profile-img" src="https://uploads.onecompiler.io/4453g5fkj/4453ftevp/Media.jpg" alt="Profile Image"><br><br>
+                <h2>Dominic Ellajah Y. Zoleta</h2>
+                <span>Web Developer</span>
+
+                <!-- B. Edit Job Title Button -->
+                <br><button id="editJobBtn">Edit Job Title</button>
+            </div>
+
+            <hr>
+
+            <div>
+                <h3>Contact</h3>
+                <p>Email: dominiczoleta123@gmail.com</p>
+            </div>
+
+            <hr>
+
+            <!-- C. Skills Section with Toggle -->
+            <button id="toggleSkillsBtn">Hide Skills</button>
+
+            <div id="skillsSection">
+                <h3>Skills</h3>
+                <dl>
+                    <dt>Frontend</dt>
+                    <dd>HTML</dd>
+                    <dd>CSS</dd>
+                    <dd>JavaScript</dd>
+                </dl>
+            </div>
+
+        </td>
+
+        <!-- RIGHT COLUMN -->
+        <td>
+            <div id="about">
+                <h2>About Me</h2>
+                <p>I am a 2nd year IT student in NU Fairview and I like to play online games and draw.</p>
+            </div>
+
+            <hr>
+
+            <div>
+                <h2>Message Me</h2>
+
+                <form onsubmit="return validateForm()">
+                    <p>
+                        Name:<br>
+                        <input type="text" id="nameField">
+                    </p>
+
+                    <p>
+                        Email:<br>
+                        <input type="email" id="emailField">
+                    </p>
+
+                    <!-- D. Message Textarea + Live Counter -->
+                    <p>
+                        Message:<br>
+                        <textarea id="msgBox" maxlength="200"></textarea>
+                        <p>Characters left: <span id="counter">200</span></p>
+                    </p>
+
+                    <p>
+                        <input type="submit" value="Send">
+                    </p>
+                </form>
+            </div>
+        </td>
+
+    </tr>
+</table>
+
+<hr>
+
+<!-- FOOTER + F. Auto Date -->
+<div style="text-align: center;">
+    <strong>WebProg - Web Programming 2025</strong><br>
+    <p id="dateDisplay"></p>
+</div>
+
+</body>
+</html>
+
+/* General Page Styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+}
+
+/* Navigation */
+nav a, h2 a {
+    color: #1a73e8;       
+    text-decoration: none; 
+    padding: 8px 12px;     
+    margin: 0 5px;         
+    font-weight: bold;
+    transition: 0.3s;      
+}
+
+nav a:hover, h2 a:hover {
+    color: white;                
+    background-color: #1a73e8;   
+    border-radius: 5px;
+}
+
+
+h2 a:hover {
+    color: #007bff;
+}
+
+/* Layout Table */
+table {
+    width: 100%;
+    padding: 20px;
+}
+
+td {
+    vertical-align: top;
+    padding: 20px;
+}
+
+/* Profile Section */
+#profile-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Headings */
+h2, h3 {
+    margin: 5px 0;
+    color: #333;
+}
+
+/* Contact & Skills */
+dl dt {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+dl dd {
+    margin-left: 20px;
+    color: #555;
+}
+
+/* About Me Section */
+#about p {
+    font-size: 16px;
+    color: #444;
+}
+
+/* Form Styling */
+form input[type="text"],
+form input[type="email"] {
+    width: 90%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+form input[type="submit"] {
+    padding: 8px 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+form input[type="submit"]:hover {
+    background: #0056b3;
+}
+
+/* Footer */
+footer, div p center {
+    font-size: 14px;
+    margin-top: 20px;
+    color: #555;
+}
+
+// A. CHANGE THEME (Dark/Light Mode Toggle)
+const themeBtn = document.getElementById("themeBtn");
+themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+});
+
+// B. EDIT JOB TITLE
+const editJobBtn = document.getElementById("editJobBtn");
+const jobTitle = document.querySelector("#home span");
+editJobBtn.onclick = function () {
+    const newTitle = prompt("Enter new job title:");
+    if (newTitle && newTitle.trim() !== "") {
+        jobTitle.textContent = newTitle;
+    }
+};
+
+// C. SHOW / HIDE SKILLS
+const toggleSkillsBtn = document.getElementById("toggleSkillsBtn");
+const skillsSection = document.getElementById("skillsSection");
+toggleSkillsBtn.onclick = function () {
+    if (skillsSection.style.display === "none") {
+        skillsSection.style.display = "block";
+        toggleSkillsBtn.textContent = "Hide Skills";
+    } else {
+        skillsSection.style.display = "none";
+        toggleSkillsBtn.textContent = "Show Skills";
+    }
+};
+
+// D. LIVE CHARACTER COUNTER (Textarea)
+const msgBox = document.getElementById("msgBox");
+const counter = document.getElementById("counter");
+msgBox.addEventListener("keyup", () => {
+    const remaining = 200 - msgBox.value.length;
+    counter.textContent = remaining;
+});
+
+// E. FORM VALIDATION
+function validateForm() {
+    const nameField = document.getElementById("nameField");
+    const emailField = document.getElementById("emailField");
+
+    if (nameField.value.trim() === "") {
+        alert("Name cannot be empty!");
+        return false;
+    }
+
+    if (emailField.value.trim() === "") {
+        alert("Email cannot be empty!");
+        return false;
+    }
+
+    if (!emailField.value.includes("@")) {
+        alert("Email must contain @");
+        return false;
+    }
+
+    alert("Form submitted successfully!");
+    return true;
+}
+
+// F. AUTO DISPLAY TODAY'S DATE
+const dateDisplay = document.getElementById("dateDisplay");
+const today = new Date();
+dateDisplay.textContent = "Today's Date: " + today.toDateString();
+
+// G. EXTRA FEATURE (Profile Hover Border)
+const profileImg = document.getElementById("profile-img");
+profileImg.addEventListener("mouseover", function () {
+    profileImg.style.border = "5px solid #1a73e8";
+});
+profileImg.addEventListener("mouseout", function () {
+    profileImg.style.border = "5px solid transparent";
+});
